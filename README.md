@@ -1,5 +1,7 @@
 # NV Quantum Virtual Lab — Uncut Gem V1
 
+**[Acessar NV Quantum Virtual Lab](https://leonardocamargorossato.github.io/NV-Quantum-VirtualLab/)**
+
 **Fonte da verdade do inventário no repositório:** [UncutGemInventoryV1V2.xlsx](code/source/UncutGemInventoryV1V2.xlsx) · [origem e regras de atualização](documentation/Inventory.md). O XLSX operacional contém quatro abas; o catálogo de 79 itens deriva somente da árvore canônica, sem depender da guia histórica de 33 itens. O original anterior permanece no histórico Git.
 
 **Site público:** [Abrir NV Quantum Virtual Lab](https://leonardocamargorossato.github.io/NV-Quantum-VirtualLab/) · [documentação do fluxo e dos módulos](documentation/NvLabFlowUpgrade.md) · [prompt de upgrade](documentation/prompts/NvLabFlowNavigationUpgradePrompt.md).
