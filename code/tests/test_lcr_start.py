@@ -1,6 +1,8 @@
 """Garante que LCR_START distribua skills e normas sem copiar ADRs históricos."""
 
+import json
 import sys
+import xml.etree.ElementTree as ET
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,6 +31,26 @@ class LcrStartTests(unittest.TestCase):
                              "documentation/decision-archive/LCR_ADR_GUARDRAILS.md").is_file())
             self.assertTrue((destination /
                              ".agents/skills/lcr-adr-generator/SKILL.md").is_file())
+
+    def test_ux_catalog_bootstrap_and_preservation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            destination = Path(tmp) / "TesteProjeto"
+            bootstrap(SOURCE_ROOT, destination)
+            base = destination / "code/public/assets/icons"
+            catalog = json.loads((base / "IconCatalog.json").read_text(encoding="utf-8"))
+            ids = [entry["id"] for entry in catalog["icons"]]
+            self.assertEqual(len(ids), 21)
+            self.assertEqual(len(set(ids)), len(ids))
+            for entry in catalog["icons"]:
+                self.assertTrue(entry["pt"] and entry["en"] and entry["description"])
+                svg = ET.parse(base / entry["file"]).getroot()
+                self.assertEqual(svg.attrib["viewBox"], "0 0 24 24")
+                self.assertEqual(len(svg.findall("{http://www.w3.org/2000/svg}path")), 1)
+            self.assertTrue((destination / "documentation/LCR_USER_EXPERIENCE_STANDARD.md").is_file())
+            target = base / "Menu.svg"
+            target.write_text("preservado", encoding="utf-8")
+            bootstrap(SOURCE_ROOT, destination)
+            self.assertEqual(target.read_text(encoding="utf-8"), "preservado")
 
 
 if __name__ == "__main__":

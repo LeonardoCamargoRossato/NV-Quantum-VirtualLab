@@ -67,3 +67,6 @@ O `LCR_START` instala o marcador `documentation/LCR_START.md`. O backup central 
 
 ## Gate e backup de 09/11/2026
 O template LCR passa a incluir os modelos de auditoria (AuditPrompt, AuditHotfixPrompt, AuditReport). Auditor geral executa verificações e aconselha especialistas opcionais Cybersecurity, Safety e Scientific Reviewer, sempre mediante decisão humana via Planner. Backup central é diário às 23h55 de Brasília, não por arquivo, com status pendente enquanto o Drive não confirmar snapshot.
+
+## Pilar UX no LCR_START (05/12/2026)
+Incluir obrigatoriamente `documentation/LCR_USER_EXPERIENCE_STANDARD.md` e o catálogo neutro de 21 SVGs em `code/public/assets/icons/` (IconCatalog.json). O START copia sem sobrescrever, verifica presença e não instala bibliotecas nem implementa UI. No brainstorming, definir jornadas, identidade, responsividade, acessibilidade, rigor dos dados e critérios UX-01–11. Projetos sem interface registram não aplicabilidade; projetos existentes migram gradualmente. Quality Gate verifica os critérios aplicáveis.
