@@ -1,0 +1,157 @@
+{
+  "version": "1.0.0",
+  "source": {
+    "repository": "LeonardoCamargoRossato/Unifesp-ITA-Execel-nciaOperacional",
+    "path": "code/src/components/ui/LcrIcon.tsx",
+    "blob": "265eef0a98d70fe7a54e542a5850c3b6cf65b201"
+  },
+  "icons": [
+    {
+      "id": "menu",
+      "pt": "Abrir menu",
+      "en": "Open menu",
+      "description": "Abre a navegação lateral.",
+      "file": "Menu.svg"
+    },
+    {
+      "id": "close",
+      "pt": "Fechar",
+      "en": "Close",
+      "description": "Fecha painel ou visualizador.",
+      "file": "Close.svg"
+    },
+    {
+      "id": "plus",
+      "pt": "Aumentar zoom",
+      "en": "Zoom in",
+      "description": "Aumenta escala ou expande grupo.",
+      "file": "Plus.svg"
+    },
+    {
+      "id": "minus",
+      "pt": "Diminuir zoom",
+      "en": "Zoom out",
+      "description": "Reduz escala ou recolhe grupo.",
+      "file": "Minus.svg"
+    },
+    {
+      "id": "previous",
+      "pt": "Anterior",
+      "en": "Previous",
+      "description": "Página ou figura anterior.",
+      "file": "Previous.svg"
+    },
+    {
+      "id": "next",
+      "pt": "Próxima",
+      "en": "Next",
+      "description": "Página ou figura seguinte.",
+      "file": "Next.svg"
+    },
+    {
+      "id": "down",
+      "pt": "Expandir opções",
+      "en": "Expand options",
+      "description": "Abre opções ou ordena descendente.",
+      "file": "Down.svg"
+    },
+    {
+      "id": "up",
+      "pt": "Recolher opções",
+      "en": "Collapse options",
+      "description": "Recolhe opções ou ordena ascendente.",
+      "file": "Up.svg"
+    },
+    {
+      "id": "download",
+      "pt": "Baixar arquivo original",
+      "en": "Download original file",
+      "description": "Baixa arquivo autorizado; seta sobre bandeja.",
+      "file": "Download.svg"
+    },
+    {
+      "id": "external",
+      "pt": "Abrir em nova aba",
+      "en": "Open in new tab",
+      "description": "Abre destino em outra aba.",
+      "file": "External.svg"
+    },
+    {
+      "id": "expand",
+      "pt": "Tela cheia",
+      "en": "Full screen",
+      "description": "Amplia ou entra em tela cheia.",
+      "file": "Expand.svg"
+    },
+    {
+      "id": "restore",
+      "pt": "Sair da tela cheia",
+      "en": "Exit full screen",
+      "description": "Restaura exibição interna.",
+      "file": "Restore.svg"
+    },
+    {
+      "id": "info",
+      "pt": "Informações",
+      "en": "Information",
+      "description": "Fonte, legenda e metodologia.",
+      "file": "Info.svg"
+    },
+    {
+      "id": "check",
+      "pt": "Selecionado",
+      "en": "Selected",
+      "description": "Indica opção ativa.",
+      "file": "Check.svg"
+    },
+    {
+      "id": "fit",
+      "pt": "Ajustar à tela",
+      "en": "Fit to screen",
+      "description": "Restaura escala de referência.",
+      "file": "Fit.svg"
+    },
+    {
+      "id": "sort",
+      "pt": "Ordenar",
+      "en": "Sort",
+      "description": "Ordena coluna.",
+      "file": "Sort.svg"
+    },
+    {
+      "id": "copy",
+      "pt": "Copiar",
+      "en": "Copy",
+      "description": "Copia conteúdo.",
+      "file": "Copy.svg"
+    },
+    {
+      "id": "search",
+      "pt": "Buscar",
+      "en": "Search",
+      "description": "Localiza conteúdo.",
+      "file": "Search.svg"
+    },
+    {
+      "id": "minimize",
+      "pt": "Minimizar",
+      "en": "Minimize",
+      "description": "Reservado para janelas gerenciadas.",
+      "file": "Minimize.svg"
+    },
+    {
+      "id": "maximize",
+      "pt": "Maximizar",
+      "en": "Maximize",
+      "description": "Reservado para janelas gerenciadas.",
+      "file": "Maximize.svg"
+    },
+    {
+      "id": "restoreWindow",
+      "pt": "Restaurar janela",
+      "en": "Restore window",
+      "description": "Reservado para janelas gerenciadas.",
+      "file": "RestoreWindow.svg"
+    }
+  ]
+}

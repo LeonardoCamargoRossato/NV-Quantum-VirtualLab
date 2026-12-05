@@ -1,0 +1,2 @@
+# LCR Icons
+Catálogo inicial de 21 SVGs. Ver IconCatalog.json para IDs, origem e rótulos; LCR_USER_EXPERIENCE_STANDARD para regras. Use nomes acessíveis e tooltips contextuais no controle, não no SVG decorativo. Para cor dinâmica, usar inline SVG ou máscara CSS confiável; não assumir que currentColor é herdado por img externo. Sem dependências. Não substituir arquivos de projeto sem migração validada.

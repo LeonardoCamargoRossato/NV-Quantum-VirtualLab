@@ -109,3 +109,6 @@ O Planner recomenda um especialista quando **risco alto OU (especialização alt
 
 ## Product Structure Mapping (ADR-0016)
 Em produtos com navegação, manter manifesto canônico relacionando Navigation Menu, Route Map, Page Structure e Asset Structure por IDs estáveis, com exceções explícitas e validação PSM-01 a PSM-04 no Quality Gate existente (CI-06). Consultar `LCR_FRAMEWORK_DOCUMENTATION_STANDARD.md`, `LCR_ASSET_ORGANIZATION_STANDARD.md` e `LCR_CICD_STANDARD.md`. Não duplicar catálogos, workflows ou recursos por simetria; preservar originais e aliases.
+
+## Experiência do Usuário como pilar da Service Network
+UX é requisito transversal desde o brainstorming até a operação. Consultar LCR_USER_EXPERIENCE_STANDARD.md; START distribui catálogo SVG neutro. Planner explicita jornadas e critérios; Drawer apoia design; Builder implementa; Auditor verifica conforme risco; Research valida fundamentos e integridade científica quando aplicável. Não duplicar gates existentes. Preservar fontes, acessibilidade, desempenho, responsividade e evidências por SHA. Produto sem UI documenta não aplicabilidade.
