@@ -1,0 +1,43 @@
+{
+  "asset_id": "app-icon",
+  "app": "NV Quantum Lab",
+  "purpose": "Browser favicon and mobile home-screen shortcut",
+  "source": "design/branding/app-icon/Original.png",
+  "origin": "Original generated artwork commissioned by repository owner",
+  "approval": "Implementation and publication requested by owner; visual acceptance pending",
+  "access": "public",
+  "consumers": [
+    "code/index.html",
+    "code/public/App.webmanifest"
+  ],
+  "derivatives": [
+    {
+      "path": "code/public/assets/branding/app-icon/Icon32V1.png",
+      "sha256": "805a8d5e9a65ce95839c07739f64ffec67e3bd4000669daa516459fc8b913fa8"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon48V1.png",
+      "sha256": "8a826419b8386d59411459f233d94d5937462c7619c9c0ca3a26b5802bba7fd1"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon180V1.png",
+      "sha256": "6303d914e48fcbb0087b3e448c13133efc671d84d1310fb1b278efe33dcc48f4"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon192V1.png",
+      "sha256": "c2816654c814357fc447ae37f8df66be830345021d4253296945cc34e6700fdb"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/Icon512V1.png",
+      "sha256": "229db12e292a7994cc04b9cdb4a6f5809479efcd737f396cde7228918b0f8ece"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/IconMaskable512V1.png",
+      "sha256": "c6a10e023bec708f38bfa3f82399adcd9af610b9a0a161e23397826c740fb73c"
+    },
+    {
+      "path": "code/public/assets/branding/app-icon/FaviconV1.ico",
+      "sha256": "65912320f6e9da0a126150729dd1f50632f902644dde1917616fb2c43bab7b16"
+    }
+  ]
+}
