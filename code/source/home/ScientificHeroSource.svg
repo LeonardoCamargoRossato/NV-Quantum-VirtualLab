@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Original authored vector artwork for NV Quantum Virtual Lab. Schematic, not an experimental dataset. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 650" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="650" viewBox="0 0 840 650" role="img" aria-labelledby="title desc">
 <title id="title">Schematic of diamond nitrogen-vacancy center, optical excitation, fluorescence and ODMR</title>
 <desc id="desc">Stylized carbon crystal lattice with a nitrogen atom next to a vacancy. A green laser enters, red fluorescence exits, a magnetic field is shown as vector lines, and an illustrative ODMR spectrum exhibits two resonance dips.</desc>
 <defs>
