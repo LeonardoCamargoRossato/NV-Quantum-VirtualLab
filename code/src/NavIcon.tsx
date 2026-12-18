@@ -1,7 +1,8 @@
 import type {Page} from './StudyPages';
 /** Stroke-only LCR navigation icons: local, accessible, consistently sized. */
-type Name=Page|'laboratorio'|'estudo'|'bibliografia';
+type Name=Page|'laboratorio'|'estudo'|'bibliografia'|'menu';
 const paths:Record<Name,string>={
+ menu:'M4 6h16M4 12h16M4 18h16',
  inicio:'M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z',
  explorar:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM12 12m-7 0a7 3 0 1 0 14 0a7 3 0 1 0-14 0M12 12m-3.5 0a3.5 7 60 1 0 7 0a3.5 7 60 1 0-7 0M12 10.7v2.6',
  inventario:'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
