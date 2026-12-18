@@ -39,3 +39,7 @@ A review of the actual Chromium captures from the first PR #7 test run confirmed
 **After screenshots:** `StartStyleVisualEvidence` from the final PR head and `PublishedStartStyleEvidence` from the Pages post-deployment Chromium verification. These are evidence of actual browser rendering, not merely visual mockups.
 
 **Independent scientific review:** the diamond lattice, NV center and ODMR curve are schematic. Their correctness as an educational approximation and any institutional attributions remain subject to normal project review. Maintain original AGPL attribution for the physical Uncut Gem photo.
+
+## Scientific graphic geometry review
+
+After reviewing the actual first-round screenshots, the nitrogen atom and vacancy were moved to **adjacent projected diamond lattice sites** rather than distant schematic sites. The existing carbon atom marker at the vacancy site was removed. This is a conceptual graphic, **not a structural optimization, spin simulation, measurement or precise crystal-coordinate model**. The illustrative ODMR dip positions and field strokes do not imply a sensor calibration.
