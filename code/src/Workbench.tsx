@@ -27,6 +27,7 @@ import { findPolygonRegion, subsystemFocusBounds } from "./PhotoRegions";
 import { cardPageSize, pageNumbers } from "./Pagination";
 import inventoryData from "../source/InventoryV1.json";
 import "./Workbench.css";
+import "./HomePage.css";
 const Scientific3DViewer=lazy(()=>import("./Scientific3DViewer").then(module=>({default:module.Scientific3DViewer})));
 
 const base = import.meta.env.BASE_URL;
