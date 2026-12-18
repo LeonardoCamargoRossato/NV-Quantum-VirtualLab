@@ -16,6 +16,9 @@ import {InspectorResizeHandle} from "./InspectorResizeHandle";
 import {DEFAULT_INSPECTOR_WIDTH,inspectorLimits,inspectorWidth} from "./InspectorLayout";
 import { SchemeViewer } from "./SchemeViewer";
 import { AboutPage } from "./AboutPage";
+import { AuthorPage } from "./AuthorPage";
+import { HomePage } from "./HomePage";
+import { NavIcon } from "./NavIcon";
 import { LabFuturePage } from "./LabFuturePages";
 import { ContextInspector, type InspectorSelection, type ReferenceContext } from "./ContextInspector";
 import { imagePresentation, presentedItem, presentedAsset } from "./ImagePresentation";
@@ -24,6 +27,7 @@ import { findPolygonRegion, subsystemFocusBounds } from "./PhotoRegions";
 import { cardPageSize, pageNumbers } from "./Pagination";
 import inventoryData from "../source/InventoryV1.json";
 import "./Workbench.css";
+import "./HomePage.css";
 const Scientific3DViewer=lazy(()=>import("./Scientific3DViewer").then(module=>({default:module.Scientific3DViewer})));
 
 const base = import.meta.env.BASE_URL;
@@ -36,7 +40,7 @@ const enhancedPhoto = base + "assets/official/v1/enhanced/";
 const isPage = (v: string): v is Page => Object.prototype.hasOwnProperty.call(pageTitles, v);
 function currentPage(): Page {
   const value = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-  return isPage(value) ? value : "explorar";
+  return isPage(value) ? value : "inicio";
 }
 
 type GallerySlide = {url:string;title:string;number:number;caption:string;source:string};
@@ -314,38 +318,39 @@ function App() {
       <div className="sidebar-top"><div className="identity">
         <div className="identity-icon" aria-hidden="true">NV</div>
         {!collapsed&&<div className="identity-text"><strong>NV Quantum<br/>Virtual Lab</strong><small>AMBIENTE DE PESQUISA</small></div>}
-      </div><button className="sidebar-toggle" type="button" title={collapsed?"Expandir menu":"Recolher menu"} aria-label={collapsed?"Expandir menu lateral":"Recolher menu lateral"} onClick={toggleCollapsed}>{collapsed?"»":"«"}</button></div>
+      </div><button className="sidebar-toggle" type="button" title={collapsed?"Expandir menu":"Recolher menu"} aria-label={collapsed?"Expandir menu lateral":"Recolher menu lateral"} onClick={toggleCollapsed}><NavIcon name={collapsed?"next":"previous"}/></button></div>
       <div className="sidebar-ita"><button type="button" className="logo-image-button" onClick={()=>setPreview({url:logo,title:"Logomarca do ITA"})} aria-label="Ampliar logomarca do ITA" title="ITA — Instituto Tecnológico de Aeronáutica">{logoFailed?<strong>ITA</strong>:<img src={logo} alt="Logomarca do ITA, exibida a partir de site institucional" onError={()=>setLogoFailed(true)}/>}</button>{!collapsed&&<small>Identidade institucional de referência<br/>Projeto acadêmico independente</small>}</div>
       <nav className="side-navigation nav-tree" aria-label="Seções">
+        <button type="button" className={"nav-item nav-home"+(page==="inicio"?" active":"")} aria-current={page==="inicio"?"page":undefined} aria-label="Início" title="Início" onClick={()=>go("inicio")}><span className="nav-icon"><NavIcon name="inicio"/></span><span className="nav-home-label">Início</span></button>
         <section className="nav-tree-group">
           <button type="button" className={"nav-group-toggle"+(isLabPage(page)?" group-current":"")}
             aria-label="Laboratório" title="Laboratório" aria-expanded={labOpen&&!collapsed} aria-controls="nav-laboratorio"
             onClick={()=>toggleNavGroup("lab")}>
-            <span className="nav-icon" aria-hidden="true">⚗</span>
-            {!collapsed&&<><span className="nav-group-name">Laboratório</span><span className={"nav-chevron"+(labOpen?" expanded":"")} aria-hidden="true">⌄</span></>}
+            <span className="nav-icon" aria-hidden="true"><NavIcon name="laboratorio"/></span>
+            {!collapsed&&<><span className="nav-group-name">Laboratório</span><span className={"nav-chevron"+(labOpen?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span></>}
           </button>
           <div id="nav-laboratorio" className="nav-tree-children" hidden={!labOpen||collapsed}>
             <button type="button" className={"nav-branch-toggle"+(isV1Page(page)?" branch-current":"")}
               aria-label="Uncut Gem V1" title="Uncut Gem V1" aria-expanded={v1Open} aria-controls="nav-v1-pages"
               onClick={chooseV1}>
-              <span className="nav-branch-mark" aria-hidden="true">◆</span><span>Uncut Gem V1</span>
-              <span className={"nav-chevron"+(v1Open?" expanded":"")} aria-hidden="true">⌄</span>
+              <span className="nav-branch-mark" aria-hidden="true"><NavIcon name="explorar"/></span><span>Uncut Gem V1</span>
+              <span className={"nav-chevron"+(v1Open?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span>
             </button>
             <div id="nav-v1-pages" className="nav-v1-pages" hidden={!v1Open}>
               {navigationGroups[0].pages.map(p=><button type="button" key={p.key}
                 title={pageTitles[p.key]} aria-label={pageTitles[p.key]} aria-current={page===p.key?"page":undefined}
                 className={"nav-item nav-leaf"+(page===p.key?" active":"")}
                 onClick={()=>go(p.key)}>
-                <span className="nav-icon" aria-hidden="true">{p.icon}</span><span>{pageTitles[p.key]}</span>
+                <span className="nav-icon" aria-hidden="true"><NavIcon name={p.key}/></span><span>{pageTitles[p.key]}</span>
               </button>)}
             </div>
             <button type="button" className={"nav-item nav-future-item"+(page==="uncut-v2"?" active":"")}
               aria-current={page==="uncut-v2"?"page":undefined} onClick={()=>go("uncut-v2")} title="Uncut Gem V2 — ainda não implementado">
-              <span className="nav-icon" aria-hidden="true">◇</span><span>Uncut Gem V2<small>Ainda não implementado</small></span>
+              <span className="nav-icon" aria-hidden="true"><NavIcon name="uncut-v2"/></span><span>Uncut Gem V2<small>Ainda não implementado</small></span>
             </button>
             <button type="button" className={"nav-item nav-future-item"+(page==="modelo3d"?" active":"")}
               aria-current={page==="modelo3d"?"page":undefined} onClick={()=>go("modelo3d")} title="Implementações futuras">
-              <span className="nav-icon" aria-hidden="true">⬡</span><span>NV-Print 3D Stegemann<small>Implementações futuras</small></span>
+              <span className="nav-icon" aria-hidden="true"><NavIcon name="modelo3d"/></span><span>NV-Print 3D Stegemann<small>Implementações futuras</small></span>
             </button>
           </div>
         </section>
@@ -354,33 +359,33 @@ function App() {
             aria-label="Estudo e Pesquisa" title="Estudo e Pesquisa"
             aria-expanded={studyOpen&&!collapsed} aria-controls="nav-estudo"
             onClick={()=>toggleNavGroup("study")}>
-            <span className="nav-icon" aria-hidden="true">▤</span>
-            {!collapsed&&<><span className="nav-group-name">Estudo e Pesquisa</span><span className={"nav-chevron"+(studyOpen?" expanded":"")} aria-hidden="true">⌄</span></>}
+            <span className="nav-icon" aria-hidden="true"><NavIcon name="estudo"/></span>
+            {!collapsed&&<><span className="nav-group-name">Estudo e Pesquisa</span><span className={"nav-chevron"+(studyOpen?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span></>}
           </button>
           <div id="nav-estudo" className="nav-tree-children nav-study-pages" hidden={!studyOpen||collapsed}>
             {navigationGroups[1].pages.slice(0,1).map(p=><button type="button" key={p.key}
               title={pageTitles[p.key]} aria-label={pageTitles[p.key]} aria-current={page===p.key?"page":undefined}
               className={"nav-item nav-leaf"+(page===p.key?" active":"")} onClick={()=>go(p.key)}>
-              <span className="nav-icon" aria-hidden="true">{p.icon}</span><span>{pageTitles[p.key]}</span>
+              <span className="nav-icon" aria-hidden="true"><NavIcon name={p.key}/></span><span>{pageTitles[p.key]}</span>
             </button>)}
             <button type="button" className={"nav-branch-toggle nav-review-toggle"+(["artigos","revisao","patentes"].includes(page)?" branch-current":"")}
               aria-label="Revisão Bibliográfica" aria-expanded={reviewOpen} aria-controls="nav-revisao-pages"
               onClick={()=>setReviewOpen(v=>!v)}>
-              <span className="nav-branch-mark" aria-hidden="true">≡</span><span>Revisão Bibliográfica</span>
-              <span className={"nav-chevron"+(reviewOpen?" expanded":"")} aria-hidden="true">⌄</span>
+              <span className="nav-branch-mark" aria-hidden="true"><NavIcon name="bibliografia"/></span><span>Revisão Bibliográfica</span>
+              <span className={"nav-chevron"+(reviewOpen?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span>
             </button>
             <div id="nav-revisao-pages" className="nav-v1-pages nav-review-pages" hidden={!reviewOpen}>
               {([{key:"artigos",icon:"▣"},{key:"revisao",icon:"≋"},{key:"patentes",icon:"◇"}] as const).map(p=><button type="button" key={p.key}
                 title={pageTitles[p.key]} aria-label={pageTitles[p.key]} aria-current={page===p.key?"page":undefined}
                 className={"nav-item nav-leaf"+(page===p.key?" active":"")} onClick={()=>go(p.key)}>
-                <span className="nav-icon" aria-hidden="true">{p.icon}</span>
+                <span className="nav-icon" aria-hidden="true"><NavIcon name={p.key}/></span>
                 <span>{pageTitles[p.key]}{p.key==="patentes"&&<small className="sciento-coming-soon">Em breve</small>}</span>
               </button>)}
             </div>
             {navigationGroups[1].pages.slice(1).map(p=><button type="button" key={p.key}
               title={pageTitles[p.key]} aria-label={pageTitles[p.key]} aria-current={page===p.key?"page":undefined}
               className={"nav-item nav-leaf"+(page===p.key?" active":"")} onClick={()=>go(p.key)}>
-              <span className="nav-icon" aria-hidden="true">{p.icon}</span><span>{pageTitles[p.key]}</span>
+              <span className="nav-icon" aria-hidden="true"><NavIcon name={p.key}/></span><span>{pageTitles[p.key]}</span>
             </button>)}
           </div>
         </section>
@@ -388,7 +393,7 @@ function App() {
       <div className="sidebar-bottom"><div className="author-block">{!collapsed&&<><strong>Leonardo Camargo Rossato</strong><Out href="https://leonardocamargorossato.github.io/LCR-SolutionsArchitecture-IA-Quantum/#/">Portfólio</Out><span>ITA — Instituto Tecnológico de Aeronáutica</span><small>Projeto acadêmico independente. Sem declaração de endosso oficial.</small></>}{collapsed&&<a href="https://leonardocamargorossato.github.io/LCR-SolutionsArchitecture-IA-Quantum/#/" title="Portfólio — Leonardo Camargo Rossato" aria-label="Portfólio">↗</a>}</div></div>
     </aside>
     <div className="main-column">
-      <div className="mobile-bar"><button type="button" onClick={()=>{setCollapsed(false);setMobileMenu(true)}} aria-label="Abrir menu lateral">☰</button><strong>NV Quantum Virtual Lab</strong><span>Laboratório</span></div>
+      <div className="mobile-bar"><button type="button" onClick={()=>{setCollapsed(false);setMobileMenu(true)}} aria-label="Abrir menu lateral"><NavIcon name="menu"/></button><strong>NV Quantum Virtual Lab</strong><span>Laboratório</span></div>
       <div ref={viewerWorkspaceRef} className={page==="explorar"?"scientific-workspace"+(fullFallback?" full-fallback":""):"workspace-shell"}>
       {page==="explorar"&&<ViewerToolbar mode={exploreMode} onPhoto={()=>setExploreMode("photo")} on3D={()=>{clearSelection();setExploreMode("3d")}} layerMode={photoLayer} layerFocus={focusedSubsystem} onLayerChange={choosePhotoLayer} zoomControls={<div className="photo-controls" onPointerDown={e=>e.stopPropagation()}><button type="button" aria-label={photoFace==="front"?"Virar fotografia para o verso":"Voltar fotografia para a frente"} title={photoFace==="front"?"Ver verso real":"Ver frente real"} disabled={photoFlipping} onClick={flipPhoto}><ImageIcon kind="flip"/></button><button onClick={()=>photoNavigation.changeZoom(zoom-.25)} aria-label="Diminuir zoom">−</button><output aria-live="polite">{Math.round(zoom*100)}%</output><button onClick={()=>photoNavigation.changeZoom(zoom+.25)} aria-label="Aumentar zoom">+</button><button type="button" aria-label="Girar imagem 90°" title={"Girar imagem 90° · atual: "+rotation+"°"} onClick={()=>photoNavigation.rotateBy()}><ImageIcon kind="rotate"/></button><button className="reset-button" title="Redefinir apenas o zoom" onClick={photoNavigation.reset}>Redefinir</button><button onClick={fullscreen} aria-label={isPhotoFull?"Sair da tela cheia":"Maximizar foto"}>{<ImageIcon kind={isPhotoFull?"collapse":"expand"}/>}</button></div>} onScheme={()=>setSchemeOpen(true)} onFullscreen={()=>void fullscreen()} fullscreen={isPhotoFull}>
         <PhotoLayerControls face={photoFace} mode={photoLayer} focus={focusedSubsystem} items={items} onExpand={expandSubsystem} onItem={item=>selectPolygon(item)}/>
@@ -416,7 +421,7 @@ function App() {
         </div>
 
       </div> : <div className="content-page">
-        {page==="inventario" ? <div className="inventory-page">
+        {page==="inicio" ? <HomePage onNavigate={go}/> : page==="autor" ? <AuthorPage/> : page==="inventario" ? <div className="inventory-page">
           <div className="section-heading"><span className="overline">LABORATÓRIO / DADOS</span><h1>Inventário — Uncut Gem V1</h1><p>Catálogo de subsistemas, componentes, imagens e documentação técnica.</p></div>
           <div className="inventory-summary"><div><strong>Uncut Gem V1</strong><p>{snapshot?.status==="validated"?"Referência XLSX · "+snapshot.snapshotAt+" · "+items.length+" registros":"Importação não concluída"}</p></div><Out href={inventorySheet}>Abrir no Google Planilhas</Out></div>
           <div className="inventory-layer" role="group" aria-label="Camada do inventário">{[["","Todas (A+B)"],["A","Camada A"],["B","Camada B"]].map(([value,label])=><button key={value} aria-pressed={layer===value} onClick={()=>setLayer(value)}>{label}</button>)}<button disabled title="Em breve">Camada C · Em breve</button></div>

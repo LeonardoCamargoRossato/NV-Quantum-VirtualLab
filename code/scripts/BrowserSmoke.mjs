@@ -13,7 +13,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 950 }, acc
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));
 try {
-  await page.goto(process.env.APP_URL || "http://127.0.0.1:5173/NV-Quantum-VirtualLab/", { waitUntil: "domcontentloaded" });
+  await page.goto((process.env.APP_URL || "http://127.0.0.1:5173/NV-Quantum-VirtualLab/")+"#explorar", { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "Explorar" }).waitFor();
   await page.getByRole("button", { name: "Subsistemas", exact: true }).click();
   await page.getByRole("button", { name: "Expandir Excitação óptica — laser" }).waitFor();
@@ -45,7 +45,7 @@ try {
   assert.equal(await labGroup.getAttribute("aria-expanded"),"true");
   assert.equal(await v1Branch.getAttribute("aria-expanded"),"true");
   assert.equal(await researchGroup.getAttribute("aria-expanded"),"false");
-  assert.equal(await page.locator(".side-navigation button:visible").count(),9);
+  assert.equal(await page.locator(".side-navigation button:visible").count(),10,"New Home is an additional visible sidebar action");
   // Expandir/recolher independentemente, sem navegar para páginas fictícias.
   await v1Branch.click();
   assert.equal(await v1Branch.getAttribute("aria-expanded"),"false");

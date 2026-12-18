@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.4",
+  "asset_id": "home-hero-nv-scientific-illustration",
+  "page_id": "inicio",
+  "description": "Vector schematic of diamond nitrogen vacancy, green optical pumping, red fluorescence, ODMR response and magnetic field",
+  "source": "code/source/home/ScientificHeroSource.svg",
+  "published": "code/public/assets/home/hero/ScientificHero.svg",
+  "original_format": "SVG",
+  "web_format": "SVG, minified",
+  "original_preserved": true,
+  "creator": "NV Quantum Virtual Lab / original authored illustration",
+  "provenance": "Original vector design made for this project; physically conceptual, no measurements or experimental fit",
+  "rights": "Project-original scientific illustration, no third-party image embedded",
+  "figure_license": "Project-owned illustration; do not misattribute as measured scientific data",
+  "physical_limits": "Lattice geometry, ODMR splitting and fluorescence arrows schematic; not to scale and not experimental",
+  "hardware_photo": {
+    "path": "code/public/assets/official/v1/presentation/DeviceV1Aligned.png",
+    "source": "QuantumVillage/UncutGem/BuildGuide/images/device-v1.png",
+    "license": "AGPL-3.0; retained attribution and original asset",
+    "reused_without_copy": true
+  },
+  "dependencies": [
+    "code/src/HomePage.tsx"
+  ],
+  "access": "public",
+  "backup": "GitHub as master; Google Drive via daily backup only"
+}

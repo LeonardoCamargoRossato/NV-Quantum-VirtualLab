@@ -5,7 +5,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'
 const page=await browser.newPage({viewport:{width:1440,height:950},acceptDownloads:true});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const url=process.env.APP_URL||'http://127.0.0.1:4173/NV-Quantum-VirtualLab/';
-await page.goto(url);
+await page.goto(url+'#explorar');
 const trigger=page.getByRole('button',{name:'Módulos e Visualização',exact:true});
 async function openScheme(){await trigger.click();await page.getByRole('menuitem',{name:'Ver esquema 2D',exact:true}).click()}
 const modal=page.getByRole('dialog');
