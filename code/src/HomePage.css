@@ -71,3 +71,6 @@
 .menu-collapsed .nav-home-label{display:none}
 .menu-collapsed .nav-home{justify-content:center}
 .nav-home .nav-icon{display:grid;place-items:center}
+
+/* Visual QA: keep floating hardware card fully inside the hero illustration on narrow screens. */
+@media(max-width:560px){.nv-home-hardware{bottom:88px}}
