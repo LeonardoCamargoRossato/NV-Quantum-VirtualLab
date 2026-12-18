@@ -10,7 +10,7 @@ const shots=process.env.SCREENSHOT_DIR||'/tmp/nv-polygon-layers';mkdirSync(shots
 async function openControls(){if(!await page.locator('.viewer-layer-popover').count())await page.getByRole('button',{name:'Expandir controles de camadas'}).click()}
 async function closeControls(){if(await page.getByRole('button',{name:'Recolher controles de camadas'}).isVisible())await page.getByRole('button',{name:'Recolher controles de camadas'}).click()}
 try{
- await page.goto(process.env.APP_URL||'http://127.0.0.1:4173/NV-Quantum-VirtualLab/');
+ await page.goto((process.env.APP_URL||'http://127.0.0.1:4173/NV-Quantum-VirtualLab/')+'#explorar');
  await page.waitForFunction(()=>document.querySelector('.photo-stage img')?.naturalWidth>0);
  assert.equal(await page.locator('.hotspot').count(),0);
  assert.equal(await page.locator('.photo-polygon').count(),0,'The photograph must open clean, before overlays');
