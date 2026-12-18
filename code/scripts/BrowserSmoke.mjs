@@ -13,7 +13,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 950 }, acc
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));
 try {
-  await page.goto(process.env.APP_URL || "http://127.0.0.1:5173/NV-Quantum-VirtualLab/", { waitUntil: "domcontentloaded" });
+  await page.goto((process.env.APP_URL || "http://127.0.0.1:5173/NV-Quantum-VirtualLab/")+"#explorar", { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "Explorar" }).waitFor();
   await page.getByRole("button", { name: "Subsistemas", exact: true }).click();
   await page.getByRole("button", { name: "Expandir Excitação óptica — laser" }).waitFor();
