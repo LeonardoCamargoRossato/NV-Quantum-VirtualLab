@@ -45,7 +45,7 @@ try {
   assert.equal(await labGroup.getAttribute("aria-expanded"),"true");
   assert.equal(await v1Branch.getAttribute("aria-expanded"),"true");
   assert.equal(await researchGroup.getAttribute("aria-expanded"),"false");
-  assert.equal(await page.locator(".side-navigation button:visible").count(),9);
+  assert.equal(await page.locator(".side-navigation button:visible").count(),10,"New Home is an additional visible sidebar action");
   // Expandir/recolher independentemente, sem navegar para páginas fictícias.
   await v1Branch.click();
   assert.equal(await v1Branch.getAttribute("aria-expanded"),"false");
