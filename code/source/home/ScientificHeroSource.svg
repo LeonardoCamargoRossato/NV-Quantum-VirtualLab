@@ -18,22 +18,22 @@
 <g fill="url(#sphere)" stroke="#e8f6f7" stroke-width="3">
  <circle cx="115" cy="150" r="15"/><circle cx="235" cy="95" r="17"/><circle cx="360" cy="150" r="15"/>
  <circle cx="480" cy="95" r="15"/><circle cx="595" cy="145" r="17"/><circle cx="145" cy="300" r="16"/>
- <circle cx="265" cy="250" r="17"/><circle cx="385" cy="300" r="15"/><circle cx="505" cy="345" r="15"/>
+ <circle cx="265" cy="250" r="17"/><circle cx="505" cy="345" r="15"/>
  <circle cx="265" cy="352" r="16"/><circle cx="175" cy="440" r="14"/><circle cx="270" cy="480" r="14"/>
  <circle cx="390" cy="530" r="15"/><circle cx="505" cy="465" r="14"/><circle cx="615" cy="285" r="16"/>
 </g>
 <!-- nitrogen and neighboring vacancy -->
 <circle cx="360" cy="150" r="20" fill="url(#nitrogen)" stroke="#fff" stroke-width="4"/>
-<circle cx="390" cy="395" r="23" fill="none" stroke="#e49d42" stroke-width="5" stroke-dasharray="8 6"/>
-<path d="M360 175 390 366" stroke="#49688d" stroke-width="3" stroke-dasharray="6 7"/>
-<g fill="#314a66" font-family="Arial,sans-serif"><text x="396" y="178" font-size="16" font-weight="700">N</text><text x="423" y="399" font-size="15" font-weight="700">V</text><text x="455" y="423" font-size="12">NV center</text></g>
+<circle cx="385" cy="300" r="23" fill="none" stroke="#e49d42" stroke-width="5" stroke-dasharray="8 6"/>
+<path d="M364 174 381 275" stroke="#49688d" stroke-width="3" stroke-dasharray="6 7"/>
+<g fill="#314a66" font-family="Arial,sans-serif"><text x="396" y="178" font-size="16" font-weight="700">N</text><text x="414" y="306" font-size="15" font-weight="700">V</text><text x="451" y="327" font-size="12">NV center</text></g>
 <!-- optical arrows -->
 <path d="M70 278 223 322" stroke="#3e9b69" stroke-width="8" stroke-linecap="round" opacity=".88"/>
 <path d="m205 306 26 19-32 5" fill="none" stroke="#3e9b69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="56" y="263" font-family="Arial,sans-serif" font-size="15" fill="#277b51" font-weight="700">532 nm · excitation</text>
-<path d="M436 371 612 395" stroke="#c96065" stroke-width="8" stroke-linecap="round" opacity=".83"/>
-<path d="m589 379 26 17-30 9" fill="none" stroke="#c96065" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="511" y="376" font-family="Arial,sans-serif" font-size="15" fill="#a7444c" font-weight="700">Fluorescence</text>
+<path d="M418 287 632 328" stroke="#c96065" stroke-width="8" stroke-linecap="round" opacity=".83"/>
+<path d="m610 311 26 17-30 9" fill="none" stroke="#c96065" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="526" y="303" font-family="Arial,sans-serif" font-size="15" fill="#a7444c" font-weight="700">Fluorescence</text>
 <!-- magnetic field lines -->
 <g fill="none" stroke="#5579a5" stroke-width="3" opacity=".7">
  <path d="M560 73Q695 170 647 272"/>
