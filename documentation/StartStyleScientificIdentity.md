@@ -29,3 +29,17 @@
 - Reevaluate source consistency and performance before independently approving; old assets retained. No individual Google Drive upload; backup via existing daily policy.
 
 **ADR evaluation:** not required; presentation and navigation behavior are incremental within the existing React/Vite stack, without a new architectural commitment. Source `AGENTS.md` and LCR quality gate policies still apply.
+
+## Visual QA — GitHub Actions screenshots (2026-12-18)
+
+A review of the actual Chromium captures from the first PR #7 test run confirmed clear desktop and mobile layouts, real hardware thumbnail, balanced scientific diagram and independent academic disclaimer. One defect was identified on the 390px capture: the floating hardware card slightly overlapped the explanatory caption. The mobile spacing was corrected to keep the photographic inset entirely within the illustration, and the mobile header now uses the current section name rather than always displaying “Laboratório”.
+
+**Baseline screenshots (before):** existing GitHub Actions `V01VisualEvidence` from run `48331925033` (2026-12-09), including `NvLabV01SidebarOpen.png` and `NvLabV01MobileInspector.png` (the previous app opened straight into Explore).
+
+**After screenshots:** `StartStyleVisualEvidence` from the final PR head and `PublishedStartStyleEvidence` from the Pages post-deployment Chromium verification. These are evidence of actual browser rendering, not merely visual mockups.
+
+**Independent scientific review:** the diamond lattice, NV center and ODMR curve are schematic. Their correctness as an educational approximation and any institutional attributions remain subject to normal project review. Maintain original AGPL attribution for the physical Uncut Gem photo.
+
+## Scientific graphic geometry review
+
+After reviewing the actual first-round screenshots, the nitrogen atom and vacancy were moved to **adjacent projected diamond lattice sites** rather than distant schematic sites. The existing carbon atom marker at the vacancy site was removed. This is a conceptual graphic, **not a structural optimization, spin simulation, measurement or precise crystal-coordinate model**. The illustrative ODMR dip positions and field strokes do not imply a sensor calibration.
