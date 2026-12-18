@@ -65,3 +65,9 @@
 .nav-branch-mark{display:grid;place-items:center;flex:0 0 21px}
 .nav-home{margin-bottom:14px!important;border-bottom:1px solid #dce6ed!important}
 .nav-home.active{background:#e8f2f5}
+
+/* Home owns the content region; the existing research pages keep their gutters. */
+.content-page:has(> .nv-home){padding:0}
+.menu-collapsed .nav-home-label{display:none}
+.menu-collapsed .nav-home{justify-content:center}
+.nav-home .nav-icon{display:grid;place-items:center}
