@@ -13,7 +13,7 @@ async function modules(){await page.getByRole('button',{name:'Módulos e Visuali
 async function showSubsystems(){await page.getByRole('button',{name:'Subsistemas',exact:true}).click();await page.locator('.photo-polygon').nth(8).waitFor()}
 try{
  await page.addInitScript(()=>{localStorage.setItem('nv-sidebar-collapsed','true');localStorage.setItem('nv-explore-toolbar-minimized','true')});
- await page.goto(url,{waitUntil:'domcontentloaded'});await showSubsystems();await settle();
+ await page.goto(url+'#explorar',{waitUntil:'domcontentloaded'});await showSubsystems();await settle();
  assert.equal(await page.locator('.menu-collapsed').count(),0,'Sidebar starts open even after a previously collapsed visit');
  assert.equal(await page.locator('.viewer-restore').count(),0,'Top toolbar starts open');
  assert.equal(await page.locator('.photo-viewport .photo-controls').count(),0);
