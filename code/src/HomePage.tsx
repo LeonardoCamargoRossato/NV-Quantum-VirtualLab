@@ -2,7 +2,6 @@ import {useState} from 'react';
 import {InteractiveImage} from './InteractiveImage';
 import {NavIcon} from './NavIcon';
 import type {Page} from './StudyPages';
-import './HomePage.css';
 
 type Props={onNavigate:(page:Page)=>void};
 const base=import.meta.env.BASE_URL;
