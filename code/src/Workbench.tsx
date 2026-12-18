@@ -318,7 +318,7 @@ function App() {
       <div className="sidebar-top"><div className="identity">
         <div className="identity-icon" aria-hidden="true">NV</div>
         {!collapsed&&<div className="identity-text"><strong>NV Quantum<br/>Virtual Lab</strong><small>AMBIENTE DE PESQUISA</small></div>}
-      </div><button className="sidebar-toggle" type="button" title={collapsed?"Expandir menu":"Recolher menu"} aria-label={collapsed?"Expandir menu lateral":"Recolher menu lateral"} onClick={toggleCollapsed}>{collapsed?"»":"«"}</button></div>
+      </div><button className="sidebar-toggle" type="button" title={collapsed?"Expandir menu":"Recolher menu"} aria-label={collapsed?"Expandir menu lateral":"Recolher menu lateral"} onClick={toggleCollapsed}><NavIcon name={collapsed?"next":"previous"}/></button></div>
       <div className="sidebar-ita"><button type="button" className="logo-image-button" onClick={()=>setPreview({url:logo,title:"Logomarca do ITA"})} aria-label="Ampliar logomarca do ITA" title="ITA — Instituto Tecnológico de Aeronáutica">{logoFailed?<strong>ITA</strong>:<img src={logo} alt="Logomarca do ITA, exibida a partir de site institucional" onError={()=>setLogoFailed(true)}/>}</button>{!collapsed&&<small>Identidade institucional de referência<br/>Projeto acadêmico independente</small>}</div>
       <nav className="side-navigation nav-tree" aria-label="Seções">
         <button type="button" className={"nav-item nav-home"+(page==="inicio"?" active":"")} aria-current={page==="inicio"?"page":undefined} aria-label="Início" title="Início" onClick={()=>go("inicio")}><span className="nav-icon"><NavIcon name="inicio"/></span><span className="nav-home-label">Início</span></button>
@@ -327,14 +327,14 @@ function App() {
             aria-label="Laboratório" title="Laboratório" aria-expanded={labOpen&&!collapsed} aria-controls="nav-laboratorio"
             onClick={()=>toggleNavGroup("lab")}>
             <span className="nav-icon" aria-hidden="true"><NavIcon name="laboratorio"/></span>
-            {!collapsed&&<><span className="nav-group-name">Laboratório</span><span className={"nav-chevron"+(labOpen?" expanded":"")} aria-hidden="true">⌄</span></>}
+            {!collapsed&&<><span className="nav-group-name">Laboratório</span><span className={"nav-chevron"+(labOpen?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span></>}
           </button>
           <div id="nav-laboratorio" className="nav-tree-children" hidden={!labOpen||collapsed}>
             <button type="button" className={"nav-branch-toggle"+(isV1Page(page)?" branch-current":"")}
               aria-label="Uncut Gem V1" title="Uncut Gem V1" aria-expanded={v1Open} aria-controls="nav-v1-pages"
               onClick={chooseV1}>
               <span className="nav-branch-mark" aria-hidden="true"><NavIcon name="explorar"/></span><span>Uncut Gem V1</span>
-              <span className={"nav-chevron"+(v1Open?" expanded":"")} aria-hidden="true">⌄</span>
+              <span className={"nav-chevron"+(v1Open?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span>
             </button>
             <div id="nav-v1-pages" className="nav-v1-pages" hidden={!v1Open}>
               {navigationGroups[0].pages.map(p=><button type="button" key={p.key}
@@ -360,7 +360,7 @@ function App() {
             aria-expanded={studyOpen&&!collapsed} aria-controls="nav-estudo"
             onClick={()=>toggleNavGroup("study")}>
             <span className="nav-icon" aria-hidden="true"><NavIcon name="estudo"/></span>
-            {!collapsed&&<><span className="nav-group-name">Estudo e Pesquisa</span><span className={"nav-chevron"+(studyOpen?" expanded":"")} aria-hidden="true">⌄</span></>}
+            {!collapsed&&<><span className="nav-group-name">Estudo e Pesquisa</span><span className={"nav-chevron"+(studyOpen?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span></>}
           </button>
           <div id="nav-estudo" className="nav-tree-children nav-study-pages" hidden={!studyOpen||collapsed}>
             {navigationGroups[1].pages.slice(0,1).map(p=><button type="button" key={p.key}
@@ -372,7 +372,7 @@ function App() {
               aria-label="Revisão Bibliográfica" aria-expanded={reviewOpen} aria-controls="nav-revisao-pages"
               onClick={()=>setReviewOpen(v=>!v)}>
               <span className="nav-branch-mark" aria-hidden="true"><NavIcon name="bibliografia"/></span><span>Revisão Bibliográfica</span>
-              <span className={"nav-chevron"+(reviewOpen?" expanded":"")} aria-hidden="true">⌄</span>
+              <span className={"nav-chevron"+(reviewOpen?" expanded":"")} aria-hidden="true"><NavIcon name="down"/></span>
             </button>
             <div id="nav-revisao-pages" className="nav-v1-pages nav-review-pages" hidden={!reviewOpen}>
               {([{key:"artigos",icon:"▣"},{key:"revisao",icon:"≋"},{key:"patentes",icon:"◇"}] as const).map(p=><button type="button" key={p.key}
