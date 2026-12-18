@@ -9,7 +9,7 @@ const shots=process.env.SCREENSHOT_DIR||'/tmp/nv-back-face';mkdirSync(shots,{rec
 const url=process.env.APP_URL||'http://127.0.0.1:4173/NV-Quantum-VirtualLab/';
 async function flip(label){await page.getByRole('button',{name:label,exact:true}).click();await page.waitForFunction(()=>!document.querySelector('.photo-stage')?.classList.contains('is-flipping'));}
 try{
- await page.goto(url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('.photo-stage img')?.naturalWidth>0);
+ await page.goto(url+'#explorar',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('.photo-stage img')?.naturalWidth>0);
  assert.equal(await page.locator('.photo-polygon').count(),0);
  const button=page.getByRole('button',{name:'Virar fotografia para o verso',exact:true});await button.click();assert(await page.locator('.photo-stage.is-flipping').count());await page.waitForFunction(()=>!document.querySelector('.photo-stage')?.classList.contains('is-flipping'));
  const stage=page.locator('.photo-stage');assert.equal(await stage.getAttribute('data-face'),'back');assert((await stage.getByRole('img').getAttribute('src')).endsWith('/DeviceBackV1.jpeg'));assert.equal(await page.locator('.photo-polygon').count(),0,'Layer choice survives face change');
